@@ -1,0 +1,9 @@
+{
+  "name": "intent-bridge",
+  "version": "2.0.0",
+  "private": true,
+  "description": "IntentBridge · 意图理解引擎 — 把随口大白话桥接成可执行、可验收的 AI 任务契约",
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": { "test": "node --test", "list": "node cli.mjs list" }
+}
