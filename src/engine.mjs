@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 
 export const policy = JSON.parse(readFileSync(new URL('../prompts/policy.json', import.meta.url), 'utf8'));
-export const modes = ['quiet', 'summary', 'rendered', 'card', 'full'];
+export const modes = ['quiet', 'summary', 'rendered', 'card', 'full', 'xml'];
 
 export function extract(event) {
   if (!event || typeof event !== 'object' || Array.isArray(event)) return '';
@@ -37,9 +37,9 @@ export function classify(input) {
 }
 
 export function guidance(kind, { mode, compact = false } = {}) {
-  const { contract, method, delivery, rule, profiles } = policy;
+  const { contract, method, delivery, rule, isolation, profiles } = policy;
   const details = kind ? profiles[kind].slice(1) : [];
-  return [kind ? '' : rule, contract, compact ? '' : method,
+  return [kind ? '' : rule, contract, kind ? isolation : '', compact ? '' : method,
     ...details, policy[modes.includes(mode) ? mode : 'summary'], delivery]
     .filter(Boolean).join('\n\n');
 }
@@ -57,6 +57,7 @@ export function render(input) {
   const [role, scope, verify] = policy.profiles[classify(input) || 'general'];
   const escaped = input.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const parts = { role, goal: escaped, scope, instructions: policy.contract,
-    output_format: policy.format, success_criteria: policy.acceptance, verification_plan: verify };
+    constraints: policy.isolation, output_format: policy.format,
+    success_criteria: policy.acceptance, verification_plan: verify };
   return Object.entries(parts).map(([k,v]) => '<'+k+'>\n'+v+'\n</'+k+'>').join('\n\n');
 }

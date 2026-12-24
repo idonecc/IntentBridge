@@ -6,9 +6,9 @@ import { manage } from './src/manage.mjs';
 const help = `IntentBridge · 意图理解引擎
   node cli.mjs list
   node cli.mjs render [文本]                      无参数时读取标准输入
-  node cli.mjs preview [文本] [--mode quiet|summary|rendered|card|full] [--compact]
-  node cli.mjs rule <工具> [--mode quiet|summary|rendered|card|full]
-  node cli.mjs install <工具> --project <目录> [--dry-run] [--mode quiet|summary|rendered|card|full] [--compact|--expanded]
+  node cli.mjs preview [文本] [--mode quiet|summary|rendered|card|full|xml] [--compact]
+  node cli.mjs rule <工具> [--mode quiet|summary|rendered|card|full|xml]
+  node cli.mjs install <工具> --project <目录> [--dry-run] [--mode quiet|summary|rendered|card|full|xml] [--compact|--expanded]
   node cli.mjs doctor <工具> --project <目录>
   node cli.mjs uninstall <工具> --project <目录> [--dry-run]
 支持全局安装的工具可用 --global 替换 --project <目录>。安装前请先预览。`;
@@ -29,7 +29,7 @@ function parse(args) {
     else if (item.startsWith('--')) throw Error('未知参数 ' + item);
     else values.push(item);
   }
-  if (options.mode && !modes.includes(options.mode)) throw Error('可选模式 quiet / summary / rendered / card / full');
+  if (options.mode && !modes.includes(options.mode)) throw Error('可选模式 quiet / summary / rendered / card / full / xml');
   return {options, values};
 }
 
